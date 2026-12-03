@@ -1,19 +1,19 @@
 {% set name = "windmapper" %}
-{% set version = "2.2.3" %}
+{% set version = "2.2.6" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/windmapper-{{ version }}.tar.gz
-  sha256: 45df92b712677d083547c51b4b9a15cf4f55dc996991af3512b7d0844c70fed6
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/windmapper-{{ version }}.tar.gz
+  sha256: 1e9a180ffc7211d8d510f11f82ec0116814a4ad29caf3801abc26e8e482c1bf1
 
 build:
   entry_points:
     - windmapper = windmapper:main
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
   skip: true  # [win]
 
 requirements:
